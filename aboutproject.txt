@@ -1,0 +1,54 @@
+Toolsy – Complete Project Description
+Toolsy is a full-stack, browser-based toolbox that provides 30 practical tools for everyday calculations, conversions, text processing, development tasks, electrical work, and data handling. It is built with React, Vite, React Router, Express, and Lucide icons.
+
+Users can search tools, browse categories, save favourites, view recently used tools, and use a built-in random-facts section containing 51 facts. Toolsy does not require an account. Most tools run entirely in the browser, while Express APIs provide optional tool data, facts, health status, and demonstration currency rates. Favourite tools, recent usage, and preferences are stored using browser localStorage.
+
+Calculator Tools
+Standard Calculator – Performs basic addition, subtraction, multiplication, and division using an on-screen or keyboard keypad.
+Percentage Calculator – Calculates a percentage of a number or determines percentage change between values.
+GST Calculator – Calculates GST-exclusive or GST-inclusive prices and shows the tax and base amounts.
+Age Calculator – Finds the exact age in years, months, and days for a selected date.
+EMI Calculator – Estimates monthly loan payments, total interest, and total repayment based on principal, interest rate, and duration.
+Converter Tools
+Length Converter – Converts values between metric and imperial units such as metres, kilometres, inches, feet, and miles.
+Weight Converter – Converts values between units of weight or mass, including grams, kilograms, pounds, and ounces.
+Temperature Converter – Converts temperatures between Celsius, Fahrenheit, and Kelvin.
+Currency Converter – Converts between currencies using locally stored demonstration exchange rates.
+Text and Productivity Tools
+Word and Character Counter – Counts words, characters, sentences, paragraphs, and other text statistics.
+Case Converter – Converts text to useful formats such as uppercase, lowercase, title case, sentence case, or other writing styles.
+Developer Tools
+JSON Formatter – Validates, formats, minifies, and organizes JSON data.
+Base64 Encoder/Decoder – Encodes text into Base64 or safely decodes Base64 text.
+URL Encoder/Decoder – Encodes text for safe use in URLs or converts encoded components back into readable text.
+Password Generator – Creates secure passwords with customizable character types and length.
+Number System Converter – Converts numbers between binary, decimal, octal, and hexadecimal formats.
+Data and Information Tools
+Simple Chart Maker – Turns entered labels and numbers into an interactive visual chart.
+CSV Viewer – Opens and previews CSV data as a readable table.
+QR Code Generator – Creates and downloads QR codes containing text or URLs.
+Random Facts Generator – Displays random facts from categories such as technology, science, space, computers, and general knowledge.
+Electrical and IoT Tools
+Electricity Bill Calculator – Estimates electricity costs using consumed units, unit rate, and fixed charges.
+Energy Consumption Calculator – Calculates appliance energy usage in kilowatt-hours over a selected period.
+Electrical Power Converter – Converts power values between watts, kilowatts, megawatts, and horsepower.
+Voltage Converter – Converts voltage values between volts, millivolts, and kilovolts.
+Current Converter – Converts electrical current between amperes, milliamperes, and microamperes.
+Ohm’s Law Calculator – Calculates voltage, current, resistance, or power when two values are known.
+Electrical Energy Cost Estimator – Estimates the daily, monthly, or yearly cost of running electrical appliances.
+Three-Phase Power Calculator – Calculates real power for balanced three-phase electrical systems.
+Energy Savings Calculator – Compares energy usage and estimates potential energy and cost savings.
+IoT Data Usage Calculator – Estimates data usage for connected devices based on device count and reporting frequency.
+Additional Features
+Search tools by name, description, or category.
+Filter tools by category.
+Save and remove favourite tools.
+View recently used tools.
+Remember the preferred category.
+Browse 51 locally maintained facts.
+Filter facts by topic.
+Use tools offline through local frontend data.
+Connect to the Express API when it is running.
+All tool input remains in the browser, and no account or sign-up is required.
+Recommended Short Summary
+Toolsy is a React and Express-based toolbox containing 30 browser tools for calculators, converters, text processing, development, charts, QR codes, electricity calculations, and IoT data estimation. It supports searching, categorizing, favourites, recent tools, random facts, browser localStorage, and optional backend API integration.
