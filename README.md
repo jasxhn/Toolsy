@@ -1,37 +1,139 @@
 # Toolsy
 
-Toolsy is a beginner-friendly full-stack toolbox with 30 browser-based tools across seven categories, a React/Vite frontend, and a small Express API. The tools work without an account or a running backend; the frontend uses local data as a fallback.
+**A practical toolbox for everyday work—30 browser-based tools for calculations, conversions, text processing, developer workflows, data exploration, and electrical and IoT estimates.**
 
-## Run locally
+Toolsy is a React application with an optional Express API. Browse and search the tool catalogue, save favourites, pick up recently used tools, and explore a collection of quick facts. No account is required, and tool calculations run in your browser.
 
-Use Node.js 18 or newer.
+## Features
+
+- **30 tools across seven categories**, from everyday calculators to electrical and IoT estimates.
+- **Search and browse** by tool name, description, or category. Press `/` on the home page to focus search.
+- **Favourites, recent tools, and category preference** saved in your browser's `localStorage`.
+- **51 topic-based facts** across technology, science, space, computers, and general knowledge.
+- **Backend is optional:** the frontend includes local catalogue, facts, and demonstration currency data as a fallback.
+- **Privacy-minded by design:** tool inputs and calculations stay in the browser; no sign-up is needed.
+
+## Tool catalogue
+
+| Category | Tools |
+| --- | --- |
+| Calculators (5) | Standard Calculator, Percentage Calculator, GST Calculator, Age Calculator, EMI Calculator |
+| Converters (4) | Length Converter, Weight Converter, Temperature Converter, Currency Converter |
+| Text & Productivity (2) | Word & Character Counter, Case Converter |
+| Developer Tools (5) | JSON Formatter, Base64 Encoder / Decoder, URL Encoder / Decoder, Password Generator, Number System Converter |
+| Data & Information (4) | Simple Chart Maker, CSV Viewer, QR Code Generator, Random Facts Generator |
+| Electrical Tools (5) | Electrical Power Converter, Voltage Converter, Current Converter, Ohm's Law Calculator, Three-Phase Power Calculator |
+| IoT & Smart Metering (5) | Electricity Bill Calculator, Energy Consumption Calculator, Electrical Energy Cost Estimator, Energy Savings Calculator, IoT Data Usage Calculator |
+
+## Tech stack
+
+- **Frontend:** React 18, Vite 6, React Router, Lucide React, and Recharts.
+- **Backend:** Node.js and Express 4.
+- **Other browser libraries:** `qrcode` for local QR-code generation.
+
+## Get started
+
+### Prerequisites
+
+- Node.js 18 or newer
+- npm
+
+### Clone the repository and install dependencies
 
 ```bash
-npm install
-npm install --prefix backend
-npm install --prefix frontend
+git clone https://github.com/jasxhn/Toolsy.git
+cd Toolsy
+npm ci
+npm ci --prefix backend
+npm ci --prefix frontend
+```
+
+### Start the app
+
+```bash
 npm run dev
 ```
 
-The frontend is served at [http://localhost:5173](http://localhost:5173). The API runs at [http://localhost:5000](http://localhost:5000). To run only one side, use `npm run dev --prefix frontend` or `npm run dev --prefix backend`.
+The development command starts both services:
 
-For a production frontend bundle, run `npm run build`.
+- **Frontend:** [http://localhost:5173](http://localhost:5173)
+- **API:** [http://localhost:5000](http://localhost:5000)
 
-## API
+To run only one service, start it in its own terminal:
 
-- `GET /api/health` — API status.
-- `GET /api/tools` — tool catalogue.
-- `GET /api/facts` — 51 locally maintained facts.
-- `GET /api/currency-rates` — demonstration exchange rates with an explicit non-live disclaimer.
+```bash
+npm run dev --prefix frontend
+npm run dev --prefix backend
+```
 
-The frontend reads the tool catalogue, facts, and demonstration rates from the local API when available. It falls back to local browser data when the API is offline.
+The frontend works without the API and falls back to its bundled data. The API adds the catalogue, facts, health status, and demonstration currency-rate endpoints.
 
-## Project layout
+## Build and preview
 
-- `frontend/src/pages` — home, catalogue, facts, and tool routes.
-- `frontend/src/tools` — calculator, converter, text, developer, data, and electrical tool modules.
-- `frontend/src/components` — shared navigation, cards, and UI components.
-- `frontend/src/utils/storage.js` — reusable localStorage access.
-- `backend` — Express server and in-memory JavaScript data.
+Create a production frontend bundle:
 
-Favourites, recent tools, and display preferences are stored in the browser's localStorage. No login or registration is required. Currency values are illustrative local rates, not live financial data.
+```bash
+npm run build
+```
+
+The generated static files are written to `frontend/dist`. To preview that build locally, run:
+
+```bash
+npm run preview --prefix frontend
+```
+
+The API is a separate Node.js service and can be started with:
+
+```bash
+npm start --prefix backend
+```
+
+## API reference
+
+The Express API listens on port `5000` by default. All endpoints are read-only `GET` routes.
+
+| Method | Endpoint | Response |
+| --- | --- | --- |
+| `GET` | `/api/health` | Service status (`status: "ok"`, `service: "toolbox-api"`) |
+| `GET` | `/api/tools` | `count` and `tools` array (30 entries) |
+| `GET` | `/api/facts` | `count` and `facts` array (51 entries) |
+| `GET` | `/api/currency-rates` | `base` (`INR`), a `rates` map, and a disclaimer |
+
+Example:
+
+```bash
+curl http://localhost:5000/api/health
+```
+
+### Configuration
+
+| Variable | Default | Purpose |
+| --- | --- | --- |
+| `PORT` | `5000` | Port used by the Express API. |
+| `CLIENT_ORIGIN` | `http://localhost:5173` | Origin allowed by the API's CORS configuration. |
+
+The frontend's API requests currently target `http://localhost:5000`. If you change the API port or deploy the frontend and API on different origins, update the frontend API base URL and the API's CORS origin to match.
+
+## Data and privacy
+
+Tool calculations—including CSV preview and QR-code generation—are performed in the browser. Tool input is not submitted to the API. Favourites, recent tools, and the preferred category are stored in browser `localStorage` on the user's device.
+
+Currency conversion uses locally maintained **demonstration rates**, not live market data. Do not use those rates for financial decisions.
+
+## Project structure
+
+```text
+backend/
+  data.js              # API catalogue, facts, and demonstration rates
+  server.js            # Express API
+frontend/
+  src/
+    components/        # Shared layout, navigation, and tool cards
+    context/           # Application state
+    data/tools.js      # Browser-side catalogue, facts, and rates
+    pages/             # Home, catalogue, fact, and tool pages
+    tools/             # Calculator, converter, text, developer, data, and electrical tools
+    utils/storage.js   # localStorage helpers
+  vite.config.js
+package.json           # Root development and build scripts
+```
